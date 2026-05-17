@@ -14,6 +14,31 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        $user = auth()->user();
+
+        if ($user && $user->isKasir()) {
+            $transaksiHariIni = Transaksi::whereDate('created_at', Carbon::today())
+                ->where('user_id', $user->id)
+                ->count();
+
+            $pendapatanHariIni = Transaksi::whereDate('created_at', Carbon::today())
+                ->where('user_id', $user->id)
+                ->where('status', 'selesai')
+                ->sum('total');
+
+            $transaksiTerbaru = Transaksi::with('user')
+                ->where('user_id', $user->id)
+                ->latest()
+                ->take(8)
+                ->get();
+
+            return view('dashboard_kasir', compact(
+                'transaksiHariIni',
+                'pendapatanHariIni',
+                'transaksiTerbaru'
+            ));
+        }
+
         // Statistik utama
         $totalProduk      = Produk::where('status', 'aktif')->count();
         $transaksiHariIni = Transaksi::whereDate('created_at', Carbon::today())->count();

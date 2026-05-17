@@ -8,7 +8,7 @@
     <a href="{{ route('transaksi.index') }}" class="btn btn-secondary">
         <i class="fas fa-arrow-left"></i> Kembali
     </a>
-    @if($transaksi->status === 'selesai')
+    @if($transaksi->status === 'selesai' && Auth::user()->isAdmin())
     <form action="{{ route('transaksi.batalkan', $transaksi->id) }}" method="POST"
         onsubmit="return confirm('Batalkan transaksi ini dan kembalikan stok?')">
         @csrf @method('PATCH')

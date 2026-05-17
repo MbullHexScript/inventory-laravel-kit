@@ -4,25 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'LuxePOS') — Sistem Kasir Modern</title>
-    <meta name="description" content="LuxePOS — Sistem manajemen kasir modern yang efisien dan andal.">
+    <title>@yield('title', 'HypeClothes')</title>
+    <meta name="description" content="HypeClothes">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     @stack('styles')
 </head>
-<body>
+<body class="{{ Auth::user()->isAdmin() ? 'role-admin' : 'role-kasir' }}">
 
 <div class="app-wrapper">
     {{-- Sidebar --}}
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="brand">
-                <i class="fas fa-cash-register brand-icon"></i>
+                <i class="fas {{ Auth::user()->isAdmin() ? 'fa-user-shield' : 'fa-cash-register' }} brand-icon"></i>
                 <div>
-                    <span class="brand-name">LuxePOS</span>
-                    <span class="brand-sub">Flagship Store</span>
+                    <span class="brand-name">HypeClothes</span>
+                    <span class="brand-sub">{{ Auth::user()->isAdmin() ? 'Admin Panel' : 'Kasir Panel' }}</span>
                 </div>
             </div>
         </div>
@@ -32,7 +32,7 @@
                 <li class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                     <a href="{{ route('dashboard') }}" class="nav-link">
                         <i class="fas fa-chart-pie nav-icon"></i>
-                        <span>Dasbor</span>
+                        <span>Dashboard</span>
                     </a>
                 </li>
                 <li class="nav-item {{ request()->routeIs('kasir.*') ? 'active' : '' }}">
@@ -41,24 +41,46 @@
                         <span>Kasir</span>
                     </a>
                 </li>
-                <li class="nav-item {{ request()->routeIs('produk.*') ? 'active' : '' }}">
-                    <a href="{{ route('produk.index') }}" class="nav-link">
-                        <i class="fas fa-boxes-stacked nav-icon"></i>
-                        <span>Inventaris</span>
-                    </a>
-                </li>
-                <li class="nav-item {{ request()->routeIs('kategori.*') ? 'active' : '' }}">
-                    <a href="{{ route('kategori.index') }}" class="nav-link">
-                        <i class="fas fa-tags nav-icon"></i>
-                        <span>Kategori</span>
-                    </a>
-                </li>
-                <li class="nav-item {{ request()->routeIs('transaksi.*') ? 'active' : '' }}">
-                    <a href="{{ route('transaksi.index') }}" class="nav-link">
-                        <i class="fas fa-receipt nav-icon"></i>
-                        <span>Transaksi</span>
-                    </a>
-                </li>
+
+                @if(Auth::user()->isAdmin())
+                    <li class="nav-item {{ request()->routeIs('produk.*') ? 'active' : '' }}">
+                        <a href="{{ route('produk.index') }}" class="nav-link">
+                            <i class="fas fa-boxes-stacked nav-icon"></i>
+                            <span>Inventaris</span>
+                        </a>
+                    </li>
+                    <li class="nav-item {{ request()->routeIs('kategori.*') ? 'active' : '' }}">
+                        <a href="{{ route('kategori.index') }}" class="nav-link">
+                            <i class="fas fa-tags nav-icon"></i>
+                            <span>Kategori</span>
+                        </a>
+                    </li>
+                    <li class="nav-item {{ request()->routeIs('transaksi.*') ? 'active' : '' }}">
+                        <a href="{{ route('transaksi.index') }}" class="nav-link">
+                            <i class="fas fa-receipt nav-icon"></i>
+                            <span>Transaksi</span>
+                        </a>
+                    </li>
+                    <li class="nav-item {{ request()->routeIs('akun-kasir.*') ? 'active' : '' }}">
+                        <a href="{{ route('akun-kasir.index') }}" class="nav-link">
+                            <i class="fas fa-users nav-icon"></i>
+                            <span>Akun Kasir</span>
+                        </a>
+                    </li>
+                @else
+                    <li class="nav-item {{ request()->routeIs('produk.*') ? 'active' : '' }}">
+                        <a href="{{ route('produk.index') }}" class="nav-link">
+                            <i class="fas fa-boxes-stacked nav-icon"></i>
+                            <span>Produk</span>
+                        </a>
+                    </li>
+                    <li class="nav-item {{ request()->routeIs('transaksi.*') ? 'active' : '' }}">
+                        <a href="{{ route('transaksi.index') }}" class="nav-link">
+                            <i class="fas fa-wallet nav-icon"></i>
+                            <span>Rekap Keuangan</span>
+                        </a>
+                    </li>
+                @endif
             </ul>
         </nav>
 
@@ -88,7 +110,7 @@
                     <i class="fas fa-bars"></i>
                 </button>
                 <div class="page-title-wrap">
-                    <h1 class="page-title">@yield('page-title', 'Dasbor')</h1>
+                    <h1 class="page-title">@yield('page-title', 'Dashboard - HypeClothes')</h1>
                     <p class="page-sub">@yield('page-sub', '')</p>
                 </div>
             </div>

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Dasbor')
-@section('page-title', 'Dasbor')
+@section('title', 'Dashboard - HypeClothes')
+@section('page-title', 'Dashboard - HypeClothes')
 @section('page-sub', 'Ringkasan performa toko hari ini.')
 
 @section('topbar-actions')

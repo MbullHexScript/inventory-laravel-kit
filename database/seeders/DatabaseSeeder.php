@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
@@ -16,7 +15,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name'       => 'Admin Toko',
                 'email'      => 'admin@luxepos.com',
-                'password'   => Hash::make('password'),
+                'password'   => 'password',
                 'role'       => 'admin',
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
@@ -24,7 +23,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name'       => 'Budi Santoso',
                 'email'      => 'kasir@luxepos.com',
-                'password'   => Hash::make('password'),
+                'password'   => 'password',
                 'role'       => 'kasir',
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),

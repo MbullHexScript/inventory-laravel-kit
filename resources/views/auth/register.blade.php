@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar — LuxePOS</title>
+    <title>Daftar — Kasir</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -14,7 +14,7 @@
     <div class="auth-left" style="max-width:520px;">
         <div class="auth-brand">
             <i class="fas fa-cash-register auth-brand-icon"></i>
-            <span class="auth-brand-name">LuxePOS</span>
+            <span class="auth-brand-name">HypeClothes</span>
         </div>
         <h1 class="auth-title">Buat Akun Baru</h1>
         <p class="auth-subtitle">Isi data di bawah untuk membuat akun pengguna baru.</p>
@@ -36,13 +36,10 @@
             </div>
 
             <div class="form-group">
-                <label class="form-label" for="role">Peran Pengguna</label>
-                <select id="role" name="role" class="form-control {{ $errors->has('role') ? 'is-invalid' : '' }}">
-                    <option value="">-- Pilih Peran --</option>
-                    <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Administrator</option>
-                    <option value="kasir" {{ old('role') === 'kasir' ? 'selected' : '' }}>Kasir</option>
-                </select>
-                @error('role')<span class="invalid-feedback">{{ $message }}</span>@enderror
+                <div class="alert alert-success" style="margin:0;">
+                    <i class="fas fa-circle-check"></i>
+                    <span>Akun pertama otomatis dibuat sebagai <strong>Administrator</strong>.</span>
+                </div>
             </div>
 
             <div class="form-row">

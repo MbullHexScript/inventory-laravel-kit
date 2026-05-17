@@ -27,12 +27,21 @@ class AuthController extends Controller
             'password.min'      => 'Kata sandi minimal 6 karakter.',
         ]);
 
-        $credentials = $request->only('email', 'password');
         $remember    = $request->boolean('remember');
 
-        if (Auth::attempt($credentials, $remember)) {
-            $request->session()->regenerate();
-            return redirect()->intended(route('dashboard'))->with('success', 'Selamat datang kembali, ' . Auth::user()->name . '!');
+        $user = User::where('email', $request->email)->first();
+        if ($user) {
+            $stored = (string) $user->password;
+            $plain  = (string) $request->password;
+
+            $isHash = str_starts_with($stored, '$2y$') || str_starts_with($stored, '$argon2i$') || str_starts_with($stored, '$argon2id$');
+            $valid  = $isHash ? Hash::check($plain, $stored) : hash_equals($stored, $plain);
+
+            if ($valid) {
+                Auth::login($user, $remember);
+                $request->session()->regenerate();
+                return redirect()->intended(route('dashboard'))->with('success', 'Selamat datang kembali, ' . $user->name . '!');
+            }
         }
 
         return back()->withErrors([
@@ -42,16 +51,22 @@ class AuthController extends Controller
 
     public function showRegister()
     {
+        if (User::query()->exists()) {
+            return redirect()->route('login')->with('error', 'Registrasi dinonaktifkan. Hubungi administrator untuk membuat akun baru.');
+        }
         return view('auth.register');
     }
 
     public function register(Request $request)
     {
+        if (User::query()->exists()) {
+            return redirect()->route('login')->with('error', 'Registrasi dinonaktifkan. Hubungi administrator untuk membuat akun baru.');
+        }
+
         $request->validate([
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|min:6|confirmed',
-            'role'     => 'required|in:admin,kasir',
         ], [
             'name.required'      => 'Nama lengkap wajib diisi.',
             'name.max'           => 'Nama maksimal 255 karakter.',
@@ -61,15 +76,13 @@ class AuthController extends Controller
             'password.required'  => 'Kata sandi wajib diisi.',
             'password.min'       => 'Kata sandi minimal 6 karakter.',
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
-            'role.required'      => 'Peran pengguna wajib dipilih.',
-            'role.in'            => 'Peran pengguna tidak valid.',
         ]);
 
         $user = User::create([
             'name'     => $request->name,
             'email'    => $request->email,
-            'password' => Hash::make($request->password),
-            'role'     => $request->role,
+            'password' => $request->password,
+            'role'     => 'admin',
         ]);
 
         Auth::login($user);

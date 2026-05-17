@@ -116,16 +116,21 @@
                     <td><strong>Rp {{ number_format($p->harga, 0, ',', '.') }}</strong></td>
                     <td>
                         <div style="display:flex;gap:6px;">
-                            <a href="{{ route('produk.edit', $p->id) }}" class="btn btn-secondary btn-sm btn-icon" title="Edit">
-                                <i class="fas fa-pen"></i>
+                            <a href="{{ route('produk.show', $p->id) }}" class="btn btn-secondary btn-sm btn-icon" title="Detail">
+                                <i class="fas fa-eye"></i>
                             </a>
-                            <form action="{{ route('produk.destroy', $p->id) }}" method="POST"
-                                onsubmit="return confirm('Hapus produk {{ addslashes($p->nama) }}? Tindakan ini tidak dapat dibatalkan.')">
-                                @csrf @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm btn-icon" title="Hapus">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </form>
+                            @if(Auth::user()->isAdmin())
+                                <a href="{{ route('produk.edit', $p->id) }}" class="btn btn-secondary btn-sm btn-icon" title="Edit">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+                                <form action="{{ route('produk.destroy', $p->id) }}" method="POST"
+                                    onsubmit="return confirm('Hapus produk {{ addslashes($p->nama) }}? Tindakan ini tidak dapat dibatalkan.')">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="btn btn-danger btn-sm btn-icon" title="Hapus">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            @endif
                         </div>
                     </td>
                 </tr>

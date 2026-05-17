@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk — LuxePOS</title>
+    <title>Masuk — Kasir</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -15,7 +15,7 @@
     <div class="auth-left">
         <div class="auth-brand">
             <i class="fas fa-cash-register auth-brand-icon"></i>
-            <span class="auth-brand-name">LuxePOS</span>
+            <span class="auth-brand-name">Kasir - HypeClothes</span>
         </div>
 
         <h1 class="auth-title">Selamat Datang Kembali</h1>
@@ -25,6 +25,12 @@
             <div class="alert alert-success" style="margin-bottom:20px;">
                 <i class="fas fa-circle-check"></i>
                 <span>{{ session('success') }}</span>
+            </div>
+        @endif
+        @if(session('error'))
+            <div class="alert alert-error" style="margin-bottom:20px;">
+                <i class="fas fa-circle-exclamation"></i>
+                <span>{{ session('error') }}</span>
             </div>
         @endif
 
@@ -64,10 +70,12 @@
             </button>
         </form>
 
-        <p style="text-align:center;margin-top:24px;font-size:13.5px;color:#64748b;">
-            Belum punya akun?
-            <a href="{{ route('register') }}" class="auth-link">Daftar sekarang</a>
-        </p>
+        @if(\App\Models\User::query()->doesntExist())
+            <p style="text-align:center;margin-top:24px;font-size:13.5px;color:#64748b;">
+                Belum punya akun?
+                <a href="{{ route('register') }}" class="auth-link">Daftar sekarang</a>
+            </p>
+        @endif
         <p style="text-align:center;margin-top:32px;font-size:12px;color:#94a3b8;">
             Butuh bantuan? Hubungi <strong>Administrator Sistem</strong>
         </p>
